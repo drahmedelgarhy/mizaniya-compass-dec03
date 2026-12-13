@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوصلة الميزانية | Mizaniya Compass — مسار بوصلة القرار (DEC-03)</title>
+  <meta name="description" content="منظومة ذكاء اصطناعي سيادية مزدوجة اللغة لدعم صانع القرار المالي بوزارة المالية المصرية — هاكاثون الذكاء الاصطناعي في المالية العامة DEC-03." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230F2544'%3E%3Ccircle cx='12' cy='12' r='11' fill='%230F2544'/%3E%3Cpolygon points='16,8 13.5,13.5 8,16 10.5,10.5' fill='%23E5C07B'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#E5C07B" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <polygon points="15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5 15.5 8.5" fill="#E5C07B" stroke="#E5C07B" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title" id="brandTitle">بوصلة الميزانية | Mizaniya Compass</h1>
+          <p class="brand-sub" id="brandSub">منظومة الذاكرة المؤسسية والإنذار المبكر لصانع القرار المالي — مسار DEC-03</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="segmented" role="group" aria-label="وضع اللغة والعرض">
+          <button type="button" class="seg-btn active" id="langArBtn" data-lang="ar">العربية</button>
+          <button type="button" class="seg-btn" id="langEnBtn" data-lang="en">English</button>
+          <button type="button" class="seg-btn" id="langBiBtn" data-lang="bi">عرض مقارن AR / EN</button>
+        </div>
+        <button type="button" class="btn btn-brass" id="printReportBtn">تصدير مذكرة رسمية (PDF / طباعة)</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="التنقل الرئيسي">
+    <div class="nav-inner">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabBtnReport" data-tab="report">مذكرة السياسات التفاعلية (11 قسماً)</button>
+        <button type="button" class="tab-btn" id="tabBtnSimulator" data-tab="simulator">لوحة الإنذار المبكر ومحاكاة الصدمات</button>
+        <button type="button" class="tab-btn" id="tabBtnCorpus" data-tab="corpus">الذاكرة المؤسسية وبنية Sandbox</button>
+      </div>
+      <div class="status-strip">
+        <span id="corpusCountLabel" class="mono">18 Official Sources (2023–2026)</span>
+        <span id="globalAlertBadge" class="alert-badge normal">ضمن النطاق الآمن</span>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: 11-SECTION POLICY REPORT CANVAS -->
+    <section id="tabReport" class="tab-panel active">
+      <div class="query-panel">
+        <form class="query-form" id="policyQueryForm">
+          <input
+            type="text"
+            id="customQueryInput"
+            class="query-input"
+            placeholder="ابحث أو اطلب مذكرة سياسات جديدة... مثل: أثر ارتفاع اليوريا وأسعار الفائدة على الموازنة والحماية الاجتماعية"
+          />
+          <button type="submit" class="btn btn-primary" id="generateQueryBtn">توليد تقرير موثق بالمصادر</button>
+        </form>
+        <div class="preset-strip" id="presetStrip" aria-label="التقارير الاسترشادية الرسمية"></div>
+      </div>
+
+      <div class="kpi-grid" id="kpiRibbon"></div>
+
+      <div class="workspace-grid">
+        <div>
+          <div class="report-toolbar">
+            <div class="report-meta" id="reportMetaBanner"></div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-sm" id="syncAllSectionsBtn">مزامنة الأقسام الكمية مع المحاكي</button>
+              <button type="button" class="btn btn-sm" id="resetEditsBtn">استعادة النص المعتمد</button>
+            </div>
+          </div>
+          <div id="sectionsContainer"></div>
+        </div>
+
+        <aside class="sidebar-card" aria-label="لوحة الأدلة والمصادر">
+          <h3 id="evidencePanelTitle">الأدلة المسترجعة والمراجع الموثقة</h3>
+          <p class="ev-meta" id="evidencePanelHint" style="margin-top:0; margin-bottom:12px;">
+            اضغط على أي رمز مرجعي داخل التقرير لإبراز الفقرة الأصلية ورقم الصفحة وتاريخ الإطلاع.
+          </p>
+          <div id="evidenceList"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TAB 2: EARLY WARNING & QUANTITATIVE FISCAL SHOCK SIMULATOR -->
+    <section id="tabSimulator" class="tab-panel">
+      <div class="sim-layout">
+        <aside class="controls-card">
+          <h2 id="simControlsTitle" style="margin-top:0; font-size:1.1rem; color:var(--navy);">مُدخلات محاكي الصدمات المالية</h2>
+          <p class="ev-meta" id="simControlsDesc" style="margin-top:0;">
+            عدّل المتغيرات الكلية لمحاكاة الأثر الفوري على الفائض الأولي، العجز الكلي، مسار الدين 2030، ومخصصات الحماية الاجتماعية.
+          </p>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span id="lblRateSlider">تغير عائد أذون الخزانة (أساس 18.0%)</span>
+              <span class="num" id="valRateSlider">0 bps</span>
+            </div>
+            <input type="range" id="sliderRateBps" min="-300" max="400" step="25" value="0" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span id="lblBrentSlider">سعر خام برنت العالمي (أساس $78)</span>
+              <span class="num" id="valBrentSlider">$78 / bbl</span>
+            </div>
+            <input type="range" id="sliderBrentUsd" min="60" max="115" step="1" value="78" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span id="lblWheatSlider">سعر القمح العالمي (أساس $245/طن)</span>
+              <span class="num" id="valWheatSlider">$245 / MT</span>
+            </div>
+            <input type="range" id="sliderWheatUsd" min="210" max="400" step="5" value="245" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span id="lblFxSlider">تحرك سعر الصرف (أساس 54.2 ج)</span>
+              <span class="num" id="valFxSlider">0%</span>
+            </div>
+            <input type="range" id="sliderFxPct" min="-10" max="20" step="1" value="0" />
+          </div>
+
+          <div class="scenario-pills">
+            <button type="button" class="btn btn-sm" id="scenBaseBtn">الأساسي (الموازنة)</button>
+            <button type="button" class="btn btn-sm" id="scenModBtn">صدمة متوسطة</button>
+            <button type="button" class="btn btn-sm" id="scenStressBtn">اختبار ضغط حاد</button>
+            <button type="button" class="btn btn-sm" id="scenEaseBtn">تيسير نقدي وتعافٍ</button>
+          </div>
+
+          <div id="equitySummaryBox" class="analyst-note-box" style="margin-top:16px;"></div>
+        </aside>
+
+        <div class="charts-stack">
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 id="chart1Title">مسار الدين العام للناتج المحلي (2023/24 – 2029/30)</h3>
+              <span class="chart-sub" id="chart1Sub">مقارنة مسار الموازنة المعتمد (69.5% في 2030) بالمسار المحاكى وسقف الإنذار المبكر</span>
+            </div>
+            <div id="chartDebtSvgHost"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 id="chart2Title">تفكيك الأثر المالي للصدمة (مليار جنيه مصري)</h3>
+              <span class="chart-sub" id="chart2Sub">توزيع الضغط على خدمة الدين، دعم الوقود والطاقة، القمح والتموين، والإيرادات التعويضية</span>
+            </div>
+            <div id="chartImpactSvgHost"></div>
+          </div>
+
+          <div class="chart-card">
+            <div class="chart-head">
+              <h3 id="chart3Title">مصفوفة انحراف التقديرات التاريخية (2023–2026)</h3>
+              <span class="chart-sub" id="chart3Sub">تقييم دقة توقعات الموازنة وصندوق النقد وEIA وCBE مقابل الأداء الفعلي المحقق</span>
+            </div>
+            <div id="chartDriftSvgHost"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: INSTITUTIONAL MEMORY CORPUS & ITIDA SOVEREIGN SANDBOX -->
+    <section id="tabCorpus" class="tab-panel">
+      <div class="arch-pipeline" id="archPipeline">
+        <article class="arch-step sovereign">
+          <div class="arch-badge">01 · HYBRID EMBEDDING</div>
+          <h4 id="arch1Title">Qwen3-Embedding-4B + BM25</h4>
+          <p id="arch1Desc">فهرسة ثنائية اللغة (عربي/إنجليزي) للوثائق الرسمية والتقارير الدولية على مستوى الفقرات والجداول وأرقام الصفحات.</p>
+        </article>
+        <article class="arch-step sovereign">
+          <div class="arch-badge">02 · CROSS-ENCODER RERANK</div>
+          <h4 id="arch2Title">Qwen3-Reranker-4B + وسم زمني</h4>
+          <p id="arch2Desc">إعادة ترتيب النتائج وربط التقديرات التاريخية (2023–2025) بالمحقق الفعلي 2026 لاكتشاف التحولات والفجوات المعرفية.</p>
+        </article>
+        <article class="arch-step">
+          <div class="arch-badge">03 · QUANTITATIVE ENGINE</div>
+          <h4 id="arch3Title">محرك المرونة الاقتصادية القياسي</h4>
+          <p id="arch3Desc">حساب فوري لآثار الفائدة والنفط والقمح وسعر الصرف والعدالة التوزيعية قبل صياغة النص لضمان انعدام الهلوسة الرقمية.</p>
+        </article>
+        <article class="arch-step sovereign">
+          <div class="arch-badge">04 · SOVEREIGN GENERATION</div>
+          <h4 id="arch4Title">Qwen3.8-27B (FP8) & Karnak-6B</h4>
+          <p id="arch4Desc">توليد المذكرة ذات الـ 11 قسماً ببيئة ITIDA Sandbox السيادية مع تحرير وإعادة توليد كل فقرة بشكل مستقل.</p>
+        </article>
+      </div>
+
+      <div class="corpus-table-wrap">
+        <table class="corpus-table" id="corpusTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th id="thOrg">الجهة المصدرة</th>
+              <th id="thTitle">عنوان الوثيقة</th>
+              <th id="thDate">النشر / الإطلاع</th>
+              <th id="thPages">الصفحات</th>
+              <th id="thScope">النطاق الزمني</th>
+            </tr>
+          </thead>
+          <tbody id="corpusTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>بوصلة الميزانية | Mizaniya Compass — Track DEC-03 (Impact Hackathon 2026: MoF + MCIT + ITIDA)</span>
+    <span>Open-Source Sovereign Stack: Qwen3.8-27B (FP8) · Karnak-6B-v1.0 · Qwen3-Reranker-4B · Qwen3-Embedding-4B</span>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./js/corpus_data.js"></script>
+  <script src="./js/fiscal_engine.js"></script>
+  <script src="./js/rag_engine.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>

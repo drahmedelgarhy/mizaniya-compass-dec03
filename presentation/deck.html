@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>عرض بوصلة الميزانية | DEC-03 — هاكاثون الذكاء الاصطناعي في المالية العامة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    @page {
+      size: 1280px 720px;
+      margin: 0;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      color: #161E2B;
+      background: #F8F6F1;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .slide {
+      width: 1280px;
+      height: 720px;
+      padding: 40px 54px 36px;
+      background: #F8F6F1;
+      position: relative;
+      overflow: hidden;
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.cover {
+      background: #0F2544;
+      color: #FFFFFF;
+      border-bottom: 10px solid #A87C33;
+      justify-content: center;
+      padding: 64px 72px;
+    }
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #E4DFD3;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+    }
+    .kicker {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      color: #A87C33;
+      letter-spacing: 0.04em;
+    }
+    .slide-title {
+      margin: 4px 0 0;
+      font-size: 28px;
+      font-weight: 700;
+      color: #0F2544;
+      line-height: 1.25;
+    }
+    .slide-num {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: #0F2544;
+      padding: 5px 12px;
+      border-radius: 5px;
+      direction: ltr;
+      unicode-bidi: embed;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      flex: 1;
+      align-items: center;
+    }
+    .grid-12-8 {
+      display: grid;
+      grid-template-columns: 1.05fr 1.25fr;
+      gap: 24px;
+      flex: 1;
+      align-items: center;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      flex: 1;
+      align-items: stretch;
+    }
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .card {
+      background: #FFFFFF;
+      border: 1px solid #E4DFD3;
+      border-radius: 10px;
+      padding: 18px 20px;
+      box-shadow: 0 2px 6px rgba(15, 37, 68, 0.05);
+    }
+    .card.navy-top { border-top: 4px solid #0F2544; }
+    .card.brass-top { border-top: 4px solid #A87C33; }
+    .card.green-top { border-top: 4px solid #1E6F50; }
+    .card.red-top { border-top: 4px solid #B42318; }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #0F2544;
+    }
+    .card p, .card li {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: #263143;
+      margin: 0 0 6px;
+    }
+    .card ul {
+      margin: 6px 0 0;
+      padding-inline-start: 20px;
+    }
+    .kpi-big {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: #0F2544;
+      margin: 4px 0;
+    }
+    .kpi-big.brass { color: #A87C33; }
+    .kpi-big.red { color: #B42318; }
+    .kpi-big.green { color: #1E6F50; }
+    .shot-frame {
+      background: #FFFFFF;
+      border: 1px solid #CEC6B4;
+      border-radius: 10px;
+      padding: 8px;
+      box-shadow: 0 6px 18px rgba(15, 37, 68, 0.10);
+    }
+    .shot-frame img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+    }
+    .slide-foot {
+      border-top: 1px solid #E4DFD3;
+      padding-top: 10px;
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #525E70;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #FFFFFF;
+      border: 1px solid #E4DFD3;
+      border-radius: 8px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th {
+      background: #0F2544;
+      color: #FFFFFF;
+      padding: 11px 14px;
+      text-align: start;
+      font-weight: 600;
+    }
+    td {
+      padding: 10px 14px;
+      border-bottom: 1px solid #E4DFD3;
+      vertical-align: top;
+    }
+    tr:nth-child(even) td { background: #FAF8F4; }
+    .mono { font-family: 'IBM Plex Mono', monospace; }
+  </style>
+</head>
+<body>
+
+  <!-- SLIDE 1: COVER -->
+  <section class="slide cover">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:28px;">
+      <span style="background:rgba(168,124,51,0.22); border:1px solid #A87C33; color:#F2D49B; padding:6px 14px; border-radius:6px; font-size:14px; font-weight:700;">
+        مسار بوصلة القرار (DEC-03) · هاكاثون الذكاء الاصطناعي في المالية العامة 2026
+      </span>
+      <span class="mono" style="color:#CBD5E1; font-size:14px;">MoF × MCIT × ITIDA × e-finance</span>
+    </div>
+    <h1 style="font-size:52px; margin:0 0 14px; line-height:1.18; color:#FFFFFF;">
+      بوصلة الميزانية | Mizaniya Compass
+    </h1>
+    <p style="font-size:23px; color:#E2E8F0; max-width:960px; margin:0 0 34px; line-height:1.55;">
+      منظومة الذاكرة المؤسسية والتحليل الاقتصادي الموثق والإنذار المبكر لدعم صناعة السياسات والقرارات بوزارة المالية المصرية
+    </p>
+    <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; margin-top:12px;">
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:16px;">
+        <div class="mono" style="color:#E5C07B; font-size:24px; font-weight:700;">11 / 11</div>
+        <div style="font-size:13.5px; color:#E2E8F0; margin-top:4px;">قسم تحليلي موثق مطابق لدليل المشروع</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:16px;">
+        <div class="mono" style="color:#E5C07B; font-size:24px; font-weight:700;">18 مصدراً</div>
+        <div style="font-size:13.5px; color:#E2E8F0; margin-top:4px;">وثائق 2023–2026 محلية ودولية مفهرسة</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:16px;">
+        <div class="mono" style="color:#E5C07B; font-size:24px; font-weight:700;">AR / EN</div>
+        <div style="font-size:13.5px; color:#E2E8F0; margin-top:4px;">توافق مؤسسي كامل دون ترجمة آلية حرفية</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.16); border-radius:8px; padding:16px;">
+        <div class="mono" style="color:#E5C07B; font-size:24px; font-weight:700;">100% OSS</div>
+        <div style="font-size:13.5px; color:#E2E8F0; margin-top:4px;">متوافق مع نماذج ITIDA Sandbox السيادية</div>
+      </div>
+    </div>
+    <div style="margin-top:34px; font-size:14px; color:#CBD5E1; display:flex; justify-content:space-between;">
+      <span>فئة المشاركة: فرق المحترفين (3 أعضاء بتخصصات الذكاء الاصطناعي والمالية العامة وهندسة المنتج)</span>
+      <span class="mono">ديسمبر 2026 — المرحلة الأولى</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: THE CHALLENGE -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">01 · CHALLENGE & INSTITUTIONAL PAIN POINT</div>
+        <h2 class="slide-title">التحدي: لماذا تحتاج الوزارة إلى ذاكرة مؤسسية استباقية لا محرك بحث تقليدي؟</h2>
+      </div>
+      <span class="slide-num">02 / 10</span>
+    </div>
+
+    <div class="grid-2">
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card red-top">
+          <h3>محدودية الرصد اليدوي والبحث بالكلمات المفتاحية</h3>
+          <ul>
+            <li>تبعثر الدراسات والمذكرات التاريخية (2023–2025) عبر ملفات متعددة مما يبطئ استدعاءها عند اتخاذ قرارات عاجلة.</li>
+            <li>انفصال المتغيرات العالمية اللحظية (أسعار الفائدة، النفط، الغاز، القمح، الأسمدة) عن محاكاة الموازنة العامة.</li>
+            <li>اعتماد إعداد المذكرات التنفيذية على جهد بشري متكرر دون مقارنة آلية لانحراف التوقعات عبر الزمن.</li>
+          </ul>
+        </div>
+        <div class="card navy-top">
+          <h3>أرقام حقيقية تفرض الحاجة للإنذار المبكر (نهاية 2026)</h3>
+          <ul>
+            <li>التهام مدفوعات الفوائد لنحو <strong class="mono">90.4%</strong> من إيرادات الربع الأول 2026/2027 (754.6 مليار جنيه).</li>
+            <li>صعود فاتورة واردات الطاقة الشهرية إلى <strong class="mono">$2.5B</strong> وتحمل دعم طاقة <strong class="mono">470 مليار ج</strong> منذ يوليو.</li>
+            <li>استهداف فائض أولي <strong class="mono">5.0%</strong> وخفض الدين من <strong class="mono">81.8%</strong> إلى <strong class="mono">69.5%</strong> بحلول 2030.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card brass-top" style="height:100%; display:flex; flex-direction:column; justify-content:space-between;">
+        <h3>الفجوة بين محرك البحث التقليدي وبوصلة الميزانية</h3>
+        <table>
+          <thead>
+            <tr>
+              <th>البُعد التحليلي</th>
+              <th>محرك البحث التقليدي</th>
+              <th>بوصلة الميزانية (DEC-03)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>الاسترجاع</strong></td>
+              <td>مطابقة كلمات مفتاحية متناثرة</td>
+              <td>استرجاع هجين + Reranker مع أرقام الصفحات</td>
+            </tr>
+            <tr>
+              <td><strong>الزمنية</strong></td>
+              <td>يفقد سياق التعديلات التاريخية</td>
+              <td>مقارنة تقديرات 2023–2025 بالفعلي 2026</td>
+            </tr>
+            <tr>
+              <td><strong>الأرقام</strong></td>
+              <td>احتمال هلوسة لغوية عالية</td>
+              <td>محرك مرونة قياسي حتمي قبل التوليد</td>
+            </tr>
+            <tr>
+              <td><strong>التحرير</strong></td>
+              <td>إعادة توليد كاملة تُضيع الجهد</td>
+              <td>إعادة صياغة أو تجديد أي قسم منفرداً</td>
+            </tr>
+            <tr>
+              <td><strong>الحماية</strong></td>
+              <td>لا يقيس أثر القرار على الأسر</td>
+              <td>حساب العدالة التوزيعية وتعويض تكافل</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>بوصلة الميزانية | Mizaniya Compass — مسار بوصلة القرار (DEC-03)</span>
+      <span>المصادر: وزارة المالية المصرية (البيان المالي 2026/27 والربع الأول) · مجلس الوزراء · CBE</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: PROPOSED SOLUTION + LIVE REPORT SCREENSHOT -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">02 · PROPOSED SOLUTION & 11-SECTION CANVAS</div>
+        <h2 class="slide-title">الحل المقترح: مذكرات سياسات موثقة بـ 11 قسماً وتحرير جزئي دون فقد المحتوى</h2>
+      </div>
+      <span class="slide-num">03 / 10</span>
+    </div>
+
+    <div class="grid-12-8">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card navy-top">
+          <h3>التغطية الكاملة لمخرجات الدليل (Q6/A6 و Q10/A10)</h3>
+          <p>يُنتج النظام عند أي استفسار تقريراً متكاملاً يغطي جميع الأقسام الـ 11 الإلزامية:</p>
+          <ul>
+            <li>عنوان الموضوع، الملخص التنفيذي، التطورات الجديدة، الدراسات السابقة.</li>
+            <li>مقارنة التقديرات عبر الزمن، التداعيات المالية، السيناريوهات المحتملة.</li>
+            <li>المخاطر والفرص، الفجوات المعرفية، التوصيات، والمراجع بأرقام الصفحات وتاريخ الإطلاع.</li>
+          </ul>
+        </div>
+        <div class="card brass-top">
+          <h3>تحكم بشري دقيق (Granular Block Editing)</h3>
+          <p>كل قسم يملك شريط أدوات مستقل يتيح للمحلل المالي:</p>
+          <ul>
+            <li><strong>إعادة صياغة / اختصار</strong> فقرة محددة دون مساس بباقي التقرير.</li>
+            <li><strong>إضافة ملاحظات وتوجيهات قيادية</strong> تُحفظ تلقائياً في الذاكرة.</li>
+            <li><strong>إعادة توليد جزء محدد</strong> فوراً وفق متغيرات محاكي الصدمات الجديد.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="shot-frame">
+        <img src="./assets/screen_report_ar.png" alt="واجهة مذكرة السياسات التفاعلية لبوصلة الميزانية" />
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>نموذج أولي حي وشغال (Working MVP) تم التحقق منه فعلياً على 18 وثيقة حقيقية</span>
+      <span>يتوافق مع متطلب Q12/A12 لتوليد تقارير متعددة بتغير التساؤل البحثي</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: SOVEREIGN AI ARCHITECTURE (ITIDA SANDBOX) -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">03 · SOVEREIGN OPEN-SOURCE AI ARCHITECTURE</div>
+        <h2 class="slide-title">الملاءمة الفنية: معمارية سيادية 100% متوافقة مع نماذج ITIDA Sandbox</h2>
+      </div>
+      <span class="slide-num">04 / 10</span>
+    </div>
+
+    <div class="arch-row grid-4" style="margin-bottom:16px;">
+      <div class="card brass-top">
+        <div class="mono" style="font-size:12px; color:#A87C33; font-weight:700;">STAGE 01 · INDEX</div>
+        <h3>Qwen3-Embedding-4B + BM25</h3>
+        <p>فهرسة متجهية ومعجمية ثنائية اللغة تحافظ على الجداول والأرقام والصفحات.</p>
+      </div>
+      <div class="card navy-top">
+        <div class="mono" style="font-size:12px; color:#0F2544; font-weight:700;">STAGE 02 · RERANK</div>
+        <h3>Qwen3-Reranker-4B + Temporal Graph</h3>
+        <p>إعادة الترتيب الدقيق وربط دراسات 2023–2025 بالتقارير الشهرية 2026.</p>
+      </div>
+      <div class="card green-top">
+        <div class="mono" style="font-size:12px; color:#1E6F50; font-weight:700;">STAGE 03 · COMPUTE</div>
+        <h3>Deterministic Econometric Engine</h3>
+        <p>حساب الفائض الأولي والعجز والدين قبل توليد النص لمنع الهلوسة الرقمية.</p>
+      </div>
+      <div class="card brass-top">
+        <div class="mono" style="font-size:12px; color:#A87C33; font-weight:700;">STAGE 04 · GENERATE</div>
+        <h3>Qwen3.8-27B (FP8) & Karnak-6B</h3>
+        <p>صياغة عربية وإنجليزية متكافئة عبر Open-Source LLM as a Service.</p>
+      </div>
+    </div>
+
+    <div class="shot-frame" style="flex:1; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+      <img src="./assets/screen_corpus.png" style="max-height:385px; width:auto; object-fit:contain;" alt="واجهة الذاكرة المؤسسية وبنية Sandbox" />
+    </div>
+
+    <div class="slide-foot">
+      <span>FastAPI REST Backend + Zero-Build Bilingual Frontend + OpenAI-Compatible ITIDA Sandbox Client</span>
+      <span>دعم التخصيص بـ LoRA / QLoRA على المصطلحات المالية المصرية في المرحلة الثانية</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 5: TEMPORAL MEMORY & NATIVE BILINGUAL PARITY -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">04 · TEMPORAL RAG & BILINGUAL PARITY (Q10/A10)</div>
+        <h2 class="slide-title">الذاكرة الزمنية والتوافق المؤسسي الثنائي بين العربية والإنجليزية</h2>
+      </div>
+      <span class="slide-num">05 / 10</span>
+    </div>
+
+    <div class="grid-12-8">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card navy-top">
+          <h3>مصفوفة انحراف التقديرات عبر الزمن (2023–2026)</h3>
+          <p>لا يكتفي النظام بتلخيص الوثائق، بل يكتشف الانحرافات بين التوقعات والفعلي:</p>
+          <ul>
+            <li><strong>الدين العام 2025/26:</strong> هبط فعلياً إلى <span class="mono">81.8%</span> مقابل توقع IMF <span class="mono">86.2%</span> (تحسن +4.4 نقطة).</li>
+            <li><strong>النمو الحقيقي:</strong> <span class="mono">5.1%</span> فعلي مقابل <span class="mono">4.4%</span> في تقديرات 2024.</li>
+            <li><strong>التضخم الأساسي (نوفمبر 2026):</strong> <span class="mono">14.3%</span> مقابل مستهدف <span class="mono">11.5%</span> (+2.8 نقطة انحراف).</li>
+          </ul>
+        </div>
+        <div class="card green-top">
+          <h3>جودة متكافئة بالعربية والإنجليزية</h3>
+          <p>تتشارك النسختان نفس المخرجات الكمية والمصادر دون الاعتماد على ترجمة آلية ركيكة، لخدمة تقارير القيادة والمستثمرين والمؤسسات الدولية.</p>
+        </div>
+      </div>
+
+      <div class="shot-frame">
+        <img src="./assets/screen_bilingual.png" alt="العرض المقارن الثنائي بالعربية والإنجليزية" />
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>المصادر المفهرسة: MoF · CBE · CAPMAS · MPED · IMF · World Bank Pink Sheet · FAO · CBOT · EIA/IEA · UNCTAD · OECD</span>
+      <span>توثيق كامل بتاريخ الإطلاع وأرقام الصفحات</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: EARLY WARNING DASHBOARD & EQUITY -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">05 · EARLY WARNING & DISTRIBUTIONAL EQUITY SIMULATOR</div>
+        <h2 class="slide-title">لوحة الإنذار المبكر ومحاكاة الصدمات + درع العدالة التوزيعية</h2>
+      </div>
+      <span class="slide-num">06 / 10</span>
+    </div>
+
+    <div class="grid-12-8">
+      <div style="display:flex; flex-direction:column; gap:12px;">
+        <div class="card red-top">
+          <h3>معادلات المرونة المدمجة في المحاكي</h3>
+          <ul>
+            <li><strong>صدمة الفائدة:</strong> كل <span class="mono">+100 bps</span> تضيف <span class="mono">~58 مليار ج</span> لخدمة الدين السنوية.</li>
+            <li><strong>خام برنت:</strong> كل <span class="mono">+$10/برميل</span> تضيف <span class="mono">~46 مليار ج</span> لدعم وفجوة الطاقة.</li>
+            <li><strong>القمح العالمي:</strong> كل <span class="mono">+$25/طن</span> تضيف <span class="mono">~7.4 مليار ج</span> لفاتورة السلع التموينية.</li>
+          </ul>
+        </div>
+        <div class="card green-top">
+          <h3>قياس العدالة التوزيعية (Q9/A9)</h3>
+          <p>تكشف بيانات CAPMAS وOECD أن أعلى شريحة دخل تستحوذ على <span class="mono">41%</span> من دعم الوقود العام، بينما ينفق أفقر خُمس <span class="mono">46.5%</span> على الغذاء.</p>
+          <p><strong>التوصية الآلية:</strong> تخصيص <span class="mono">35%</span> من وفورات الوقود لتوسيع «تكافل وكرامة» يحمي أفقر <span class="mono">40%</span> بكفاءة <span class="mono">2.4x</span> ويحقق وفراً مالياً صافياً.</p>
+        </div>
+      </div>
+
+      <div class="shot-frame">
+        <img src="./assets/screen_simulator.png" alt="لوحة الإنذار المبكر ومحاكاة الصدمات" />
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>اختبار ضغط حي (Stress Test): تتبع انحراف مسار الدين العام عن سقف 2030 (69.5%) فورياً</span>
+      <span>بيانات رسمية ومرونات قياسية موثقة</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: IMPACT ON MINISTRY OF FINANCE (30% WEIGHT) -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">06 · IMPACT ON MINISTRY OF FINANCE PERFORMANCE (30% WEIGHT)</div>
+        <h2 class="slide-title">الأثر المباشر والقابل للقياس على أداء وزارة المالية</h2>
+      </div>
+      <span class="slide-num">07 / 10</span>
+    </div>
+
+    <div class="grid-4" style="margin-bottom:18px;">
+      <div class="card navy-top">
+        <div style="font-size:13px; color:#525E70;">زمن إعداد مذكرة السياسات</div>
+        <div class="kpi-big green">95% وفر</div>
+        <p style="font-size:13px;">من 5–7 أيام بحث يدوي إلى 15 دقيقة لمذكرة أولية موثقة بـ 11 قسماً.</p>
+      </div>
+      <div class="card brass-top">
+        <div style="font-size:13px; color:#525E70;">استباقية مخاطر السلع والدين</div>
+        <div class="kpi-big brass">90 يوماً</div>
+        <p style="font-size:13px;">إنذار مبكر عبر منحنيات CBOT وEIA وأسعار الفائدة العالمية قبل ذروة الاستحقاق.</p>
+      </div>
+      <div class="card green-top">
+        <div style="font-size:13px; color:#525E70;">كفاءة تسعير التحوط والاقتراض</div>
+        <div class="kpi-big">4%–7%</div>
+        <p style="font-size:13px;">تخفيض متوقع بتذبذب مشتريات الحبوب والطاقة و90–120 bps بأدوات التمويل الخضراء.</p>
+      </div>
+      <div class="card red-top">
+        <div style="font-size:13px; color:#525E70;">تغطية العدالة التوزيعية</div>
+        <div class="kpi-big">2.4x</div>
+        <p style="font-size:13px;">مضاعفة كفاءة توجيه الدعم للوصول إلى أفقر 40% من الأسر وحماية الفائض الأولي.</p>
+      </div>
+    </div>
+
+    <div class="card" style="flex:1;">
+      <h3>التكامل المؤسسي داخل قطاعات وزارة المالية</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>القطاع المستفيد داخل الوزارة</th>
+            <th>الأثر التشغيلي المباشر</th>
+            <th>مؤشر قياس النجاح (KPI)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>وحدة السياسات الكلية والموازنة</strong></td>
+            <td>مذكرات موحدة الأرقام والاستشهادات لاجتماعات المجموعة الاقتصادية ومجلس الوزراء</td>
+            <td>تقليص زمن الدورة من أيام إلى دقائق بدقة استشهاد 100%</td>
+          </tr>
+          <tr>
+            <td><strong>وحدة إدارة الدين العام</strong></td>
+            <td>مراقبة حساسية خدمة الدين (90.4% من إيرادات Q1) ومقارنة تكلفة الصكوك والباندا</td>
+            <td>تنبيه فوري عند تجاوز سقف العائد المستهدف 18.0%</td>
+          </tr>
+          <tr>
+            <td><strong>لجان تسعير الطاقة والسلع التموينية</strong></td>
+            <td>ربط مباشر بين FAO / CBOT / EIA ومسوح الدخل والإنفاق لـ CAPMAS</td>
+            <td>حماية أفقر 40% وحساب تعويض «تكافل وكرامة» آلياً</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="slide-foot">
+      <span>يمثل الأثر على أداء وزارة المالية 30% من درجة التقييم في المرحلتين الأولى والثانية</span>
+      <span>النتائج الحسابية محكومة بدوال حتمية ومختبرة آلياً</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 8: EXECUTION ROADMAP (STAGE 2 & 3) -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">07 · HACKATHON EXECUTION PLAN (STAGE 2 & STAGE 3)</div>
+        <h2 class="slide-title">خطة التنفيذ المتسلسلة (10 يناير – مارس 2027)</h2>
+      </div>
+      <span class="slide-num">08 / 10</span>
+    </div>
+
+    <div class="grid-3">
+      <div class="card green-top">
+        <div class="mono" style="font-size:12px; color:#1E6F50; font-weight:700;">COMPLETED · DEC 2026</div>
+        <h3>المرحلة الحالية (جاهز قبل التقديم)</h3>
+        <ul>
+          <li>تطوير النموذج الأولي الحي (Working MVP) مع واجهة FastAPI وتطبيق ويب ثنائي اللغة.</li>
+          <li>فهرسة 18 وثيقة رسمية ودولية وبناء محرك الصدمات الكمي والعدالة التوزيعية.</li>
+          <li>اجتياز اختبارات الوحدة (6 اختبارات) والتحقق المتصفحي بدون أي أخطاء.</li>
+        </ul>
+      </div>
+
+      <div class="card brass-top">
+        <div class="mono" style="font-size:12px; color:#A87C33; font-weight:700;">STAGE 2 · 10 JAN – 4 FEB 2027</div>
+        <h3>تطوير الحل المتكامل على ITIDA Sandbox</h3>
+        <ul>
+          <li><strong>الأسبوع 1 (10–16 يناير):</strong> نشر خط الأنابيب على Qwen3.8-27B (FP8) وQwen3-Embedding/Reranker-4B.</li>
+          <li><strong>الأسبوع 2 (17–23 يناير):</strong> أتمتة سحب APIs/RSS لـ World Bank Pink Sheet وIMF وFAO وCAPMAS وMoF.</li>
+          <li><strong>الأسبوع 3 (24–30 يناير):</strong> ضبط دقيق (QLoRA) لنموذج Karnak-6B على صياغة المذكرات المالية المصرية.</li>
+          <li><strong>الأسبوع 4 (31 يناير–4 فبراير):</strong> تصدير DOCX/PDF رسمي وتقييم دقة الاستشهاد وتسليم الفيديو والتقرير الفني.</li>
+        </ul>
+      </div>
+
+      <div class="card navy-top">
+        <div class="mono" style="font-size:12px; color:#0F2544; font-weight:700;">STAGE 3 · 28 FEB – MARCH 2027</div>
+        <h3>الإرشاد والتحكيم النهائي والنشر المؤسسي</h3>
+        <ul>
+          <li>معايرة نماذج المحاكاة مع خبراء وزارة المالية خلال فترة الإرشاد (28 فبراير – 11 مارس).</li>
+          <li>تحسين تجربة المستخدم (UX 10%) وتثبيت معمارية الأمن وحماية البيانات.</li>
+          <li>العرض الحي (Live Demo) أمام لجنة التحكيم في مارس 2027 والاستعداد للتعاقد والتطبيق الداخلي.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>المطلوب من بيئة Sandbox: Open-Source LLM as a Service (النماذج الأربعة المعتمدة بالمنصة)</span>
+      <span>قابلية التنفيذ خلال الهاكاثون: 15% من التقييم</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 9: TEAM & SUSTAINABILITY (15% WEIGHT) -->
+  <section class="slide">
+    <div class="slide-top">
+      <div>
+        <div class="kicker">08 · TEAM SUSTAINABILITY & GOVERNANCE (15% WEIGHT)</div>
+        <h2 class="slide-title">فريق المحترفين (3 أعضاء) وحوكمة الاستدامة والملكية الفكرية</h2>
+      </div>
+      <span class="slide-num">09 / 10</span>
+    </div>
+
+    <div class="grid-3" style="margin-bottom:16px;">
+      <div class="card navy-top">
+        <div class="mono" style="font-size:12px; color:#A87C33; font-weight:700;">ROLE 01 · AI & SYSTEMS LEAD</div>
+        <h3>مهندس الذكاء الاصطناعي والأنظمة الموزعة</h3>
+        <p>بناء خطوط RAG الهجينة، ربط Qwen3.8-27B وKarnak-6B عبر Sandbox، وضبط QLoRA وحوكمة APIs.</p>
+      </div>
+      <div class="card brass-top">
+        <div class="mono" style="font-size:12px; color:#A87C33; font-weight:700;">ROLE 02 · FISCAL & DATA ANALYST</div>
+        <h3>محلل البيانات والسياسات المالية</h3>
+        <p>معايرة مرونات الموازنة والدين العام، ربط بيانات IMF/WB/FAO/CAPMAS، وتصميم مؤشرات العدالة التوزيعية.</p>
+      </div>
+      <div class="card green-top">
+        <div class="mono" style="font-size:12px; color:#1E6F50; font-weight:700;">ROLE 03 · PRODUCT & UI ARCHITECT</div>
+        <h3>مطور الواجهات وإدارة المنتج</h3>
+        <p>تجربة المستخدم ثنائية اللغة (AR/EN)، الرسوم البيانية التفاعلية، التحرير الجزئي، وتصدير المذكرات الرسمية.</p>
+      </div>
+    </div>
+
+    <div class="card navy-top" style="flex:1;">
+      <h3>استدامة الحل والامتثال القانوني</h3>
+      <div class="grid-2" style="gap:20px;">
+        <ul>
+          <li><strong>اعتمادية سيادية بلا أعباء ترخيص مغلق:</strong> تشغيل كامل على نماذج مفتوحة المصدر داخل سحابة حكومية أو محلية دون تسريب بيانات حساسة للخارج.</li>
+          <li><strong>قابلية التوسع مع التعاقد:</strong> بنية Microservices جاهزة للربط مع الأنظمة الداخلية لوزارة المالية وبوابة التقرير المالي الشهري.</li>
+        </ul>
+        <ul>
+          <li><strong>توافق قانوني وتشريعي كامل:</strong> التزام بقانون حماية البيانات 151 لسنة 2020 وقانون الملكية الفكرية 82 لسنة 2002 واحترام شروط استخدام المصادر المفتوحة.</li>
+          <li><strong>اختبار مستمر للجودة:</strong> منظومة اختبارات آلية تتحقق من دقة الحسابات المالية وتطابق الاستشهادات قبل النشر.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="slide-foot">
+      <span>فريق متكامل من 3 محترفين مصريين يجمع بين الهندسة، الاقتصاد المالي، وتصميم تجربة صانع القرار</span>
+      <span>الملكية الفكرية محفوظة بالكامل للفريق وفق شروط الهاكاثون</span>
+    </div>
+  </section>
+
+  <!-- SLIDE 10: LIVE DEMO & CLOSING -->
+  <section class="slide cover" style="text-align:center; align-items:center;">
+    <span class="mono" style="color:#E5C07B; font-size:15px; font-weight:700; margin-bottom:14px;">
+      10 / 10 · LIVE WORKING PROTOTYPE & REPOSITORY
+    </span>
+    <h2 style="font-size:44px; margin:0 0 18px; color:#FFFFFF;">
+      جرّب «بوصلة الميزانية | Mizaniya Compass» الآن
+    </h2>
+    <p style="font-size:20px; color:#CBD5E1; max-width:860px; margin:0 0 32px; line-height:1.6;">
+      النموذج الأولي الشغال متاح الآن لتجربة توليد التقارير الـ 11 قسماً بالعربية والإنجليزية، واختبار محاكي الصدمات، والتحرير الجزئي للفقرات.
+    </p>
+    <div style="background:rgba(255,255,255,0.08); border:1px solid rgba(168,124,51,0.7); border-radius:10px; padding:22px 34px; text-align:start; min-width:740px;">
+      <div style="margin-bottom:12px;">
+        <span style="color:#E5C07B; font-weight:700; font-size:14px;">العرض التفاعلي الحي (Live Web MVP):</span><br/>
+        <span class="mono" style="color:#FFFFFF; font-size:18px; direction:ltr; unicode-bidi:embed; display:inline-block;">https://drahmedelgarhy.github.io/mizaniya-compass-dec03/</span>
+      </div>
+      <div>
+        <span style="color:#E5C07B; font-weight:700; font-size:14px;">مستودع الشيفرة البرمجية والوثائق (FastAPI + RAG + Unit Tests):</span><br/>
+        <span class="mono" style="color:#FFFFFF; font-size:18px; direction:ltr; unicode-bidi:embed; display:inline-block;">https://github.com/drahmedelgarhy/mizaniya-compass-dec03</span>
+      </div>
+    </div>
+    <div style="margin-top:34px; color:#94A3B8; font-size:15px;">
+      شكراً للجنة التحكيم الموقرة بوزارة المالية ووزارة الاتصالات وهيئة إيتيدا — مسار بوصلة القرار (DEC-03)
+    </div>
+  </section>
+
+</body>
+</html>
